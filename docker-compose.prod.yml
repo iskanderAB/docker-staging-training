@@ -2,8 +2,7 @@ services:
   node-app:
     build:
       context: .
-      args:
-        - env=production
+      target: production
     container_name: "node-app-container-prod"
     environment: 
       - NODE_ENV=production

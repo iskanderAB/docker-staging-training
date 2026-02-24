@@ -1,11 +1,15 @@
-FROM node:22-alpine
-
+FROM node:23-alpine AS base
 WORKDIR /app
-
 RUN npm install -g yarn@1 --force
 COPY package*.json .
 
-ARG ENV
-RUN if [ "$ENV" = "production"]; then yarn install --prod; else yarn install; fi
-
+FROM base AS development
+RUN yarn install 
 COPY . .
+
+
+FROM base AS production
+RUN yarn install 
+COPY . .
+
+
